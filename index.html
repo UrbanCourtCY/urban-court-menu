@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Urban Court</title>
+<meta name="description" content="Urban Court menu: drinks, coffee, tea, beer and snacks. Limassol, Cyprus. EN / RU.">
+<meta name="theme-color" content="#0c0906">
+<meta property="og:title" content="Urban Court menu">
+<meta property="og:description" content="Drinks, coffee, tea, beer and snacks at Urban Court, Limassol.">
+<meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@200;300;400;500&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -311,7 +316,7 @@ body{background:var(--bg);color:var(--cream);font-family:'Montserrat',sans-serif
 img[src*="kelloggs-all-bran-chocolate"]{transform:scaleX(1.22);transform-origin:center center}
 img[src*="kelloggs-coco-pops-bar"]{transform:scale(1.08);transform-origin:center center}
 
-@media(min-width:481px){#sec-beer .card-img-bottle{align-self:flex-end}#sec-beer .grid2:last-of-type .card{height:300px;overflow:hidden}}
+@media(min-width:481px){#sec-beer .card-img-bottle{align-self:flex-end}}
 
 .card-origin{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);opacity:.75;margin-bottom:8px}
 .card-name{font-family:'Caveat',cursive;font-size:27px;font-weight:600;line-height:1.1;color:var(--cream);margin-bottom:4px;text-shadow:0 0 12px rgba(237,133,48,0.45),0 0 28px rgba(237,133,48,0.2)}
@@ -548,16 +553,16 @@ img[src*="Red-bull-250ml"]{transform:scaleX(1.27);transform-origin:center center
 img[src*="Red-bull-sugar-free"]{transform:scaleX(1.19);transform-origin:center center}
 
 /* ═══ FIX: ESPRESSO — the coffee-wrap box size fix above (matching Fresh & Smoothies) made every cup read at a similarly "full" size, but a real espresso should look like a small shot next to Americano/Cappuccino/Latte. Scaled down and anchored to the bottom of its box so it still sits on the same baseline as its neighbours, just smaller. Uses src$= (ends-with) so it targets only Espresso.png, not Freddo-Espresso.png. (delete this rule to revert) ═══ */
-img[src$="/Espresso.png"]{transform:scale(0.62);transform-origin:center bottom}
+img[src*="/Espresso."]{transform:scale(0.62);transform-origin:center bottom}
 /* ═══ END FIX ═══ */
 
 /* ═══ COFFEE CUP ALIGNMENT — checked and reverted. A prior pass added translateX(18px)/translateX(15px) to Americano/Cappuccino assuming their handle skewed the crop's center ~10-12%. Re-measured directly against the source PNGs (bottom-band, handle-free) and the real skew is under 1% for every cup here — not enough to explain what was seen on the live site. Live-rendered DOM measurement confirms it: with NO transform, Americano/Cappuccino's image center already lands at the exact same card-relative X (505px) as Latte, Freddo-Espresso, iced-strawberry-latte and Bumble. So the translateX rules were themselves the misalignment, not the fix — removed. No rule needed here; leaving this comment so a future pass doesn't reintroduce the same mistake without re-measuring the live render first. ═══ */
 
 /* ═══ FIX: COFFEE GLASS SIZE — pass 2 (measured on the live rendered DOM, not estimated). All these share one fixed 150×190px box with object-fit:contain. With no transform, Americano/Cappuccino/Latte/iced-strawberry-latte all render at exactly 150×190 (box-constrained); Freddo-Espresso renders slightly larger at 156×198; Bumble renders largest at 161×203 (its own aspect ratio clears the box). Bumble is the biggest natural render, so it's the target: scale everything else up to match its ~203px height instead of shrinking it down, which is why "the bumble coffee is making iced strawberry latte look small" — Bumble was already right, the others were under it. transform-origin is bottom so every glass still grows from the same base line instead of drifting up or down. (delete this rule to revert to each drink's natural crop size) ═══ */
-img[src*="/Americano.png"],img[src*="/Cappuccino.png"],img[src$="/Latte.png"],img[src*="iced-strawberry-latte"],img[src*="Freddo-Espresso"]{transform:scale(1.07);transform-origin:center bottom}
+img[src*="/Americano."],img[src*="/Cappuccino."],img[src*="/Latte."],img[src*="iced-strawberry-latte"],img[src*="Freddo-Espresso"]{transform:scale(1.07);transform-origin:center bottom}
 /* ═══ END FIX ═══ */
 
-@media(min-width:481px){#sec-beer .card-img-bottle{align-self:flex-end}#sec-beer .grid2:last-of-type .card{height:300px;overflow:hidden}}
+@media(min-width:481px){#sec-beer .card-img-bottle{align-self:flex-end}}
 
 /* ── layer 3 — PHONE OVERRIDES: same photos, smaller, so text keeps room ─ */
 @media(max-width:480px){
@@ -574,6 +579,208 @@ img[src*="/Americano.png"],img[src*="/Cappuccino.png"],img[src$="/Latte.png"],im
   .card-img-tea{height:120px;max-width:110px;min-width:60px}
   img.card-img-glass,[data-subcat="Specials"] img.card-img-bottle,img[src*="Orange_fresh"],img[src*="Grapefruit_fresh"],img[src*="Orange_grapefruit"],img[src*="Energy_mix"],img[src*="Blue_banana"],img[src*="Strawberry_banana"],img[src*="Berry_mix"],img[src*="Simple_protein"],img[src*="Matcha_milk_puree"],img[src*="Match_orange"],img[src*="Matcha_tonic"]{height:120px;max-width:110px;min-width:60px}
 }
+
+/* ===== FIXES ===== */
+/* hero: scroll hint sits in the flow under the button, never on top of it */
+.hero-scroll{position:static;margin-top:clamp(20px,4vh,48px);opacity:.8}
+@media(max-height:620px){.hero-scroll{display:none}}
+/* open/closed badge hidden until the first clock check has run */
+.hero-hours:not(.is-ready){visibility:hidden}
+/* beer: one column on phones/small tablets, two side by side on desktop (like the tea cards) */
+@media(min-width:481px){#sec-beer .grid2{grid-template-columns:1fr}}
+@media(min-width:768px){
+ #sec-beer.visible{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+ #sec-beer > *{grid-column:1/-1}
+ #sec-beer > .sec-header + .sub-head{grid-column:1;grid-row:2}
+ #sec-beer > .sec-header + .sub-head + .grid2{grid-column:1;grid-row:3}
+ #sec-beer > .grid2 + .sub-head{grid-column:2;grid-row:2}
+ #sec-beer > .grid2 + .sub-head + .grid2{grid-column:2;grid-row:3}}
+/* ===== CHRISTMAS THEME (only active when <html class="xmas">) ===== */
+html.xmas{--xm-red:#c8423a;--xm-green:#2e7d4f;--xm-gold:#e8c36a}
+
+/* keep the sticky category row (Soft Drinks / Kombucha / ...) clear of the hanging lights; 26px = lights' depth plus a little air */
+html.xmas .sec-desc.quicknav{top:calc(var(--nav-h,74px) + 26px)}
+/* twinkling fairy lights hanging under the nav bar */
+.xm-lights{display:none}
+html.xmas .xm-lights{display:block;position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;z-index:3;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath d='M0 2Q20 14 40 2' fill='none' stroke='%23362a1c' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0/40px 26px}
+html.xmas .xm-lights::before,html.xmas .xm-lights::after{content:"";position:absolute;inset:0;background-size:40px 26px;background-repeat:repeat-x;animation:xmTwinkle 2.6s ease-in-out infinite}
+html.xmas .xm-lights::before{background-image:
+ radial-gradient(circle at 10px 10px,#ff7a6b 0 2.4px,rgba(255,122,107,.38) 3px,transparent 6.5px),
+ radial-gradient(circle at 30px 10px,#58c98a 0 2.4px,rgba(88,201,138,.38) 3px,transparent 6.5px)}
+html.xmas .xm-lights::after{background-image:
+ radial-gradient(circle at 20px 11px,#ffd35c 0 2.4px,rgba(255,211,92,.4) 3px,transparent 6.5px);animation-delay:-1.3s}
+@keyframes xmTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+/* hero: greeting + little scene */
+.xm-greet{display:none}
+html.xmas .xm-greet{display:block;font-family:'Caveat',cursive;font-size:clamp(22px,3.6vw,32px);font-weight:600;color:var(--xm-gold);text-shadow:0 0 18px rgba(232,195,106,.35);margin-top:14px;letter-spacing:.03em;text-wrap:balance}
+.xm-deco{display:none}
+html.xmas .xm-deco{display:block;position:absolute;left:0;right:0;bottom:0;height:clamp(120px,27vh,240px);pointer-events:none;z-index:1}
+html.xmas .xm-deco::before{content:"";position:absolute;inset:auto 0 0 0;height:100%;background:linear-gradient(to top,rgba(200,66,58,.10),transparent 70%)}
+.xm-tree,.xm-santa{position:absolute;bottom:-3px;width:auto}
+.xm-tree{aspect-ratio:100/140}
+.xm-tree.l{left:clamp(6px,5vw,96px);height:100%}
+.xm-tree.r{right:clamp(120px,15vw,300px);height:70%}
+.xm-santa{right:clamp(0px,2vw,44px);height:82%;aspect-ratio:120/130}
+.xm-tree .tw{animation:xmTwinkle 2.2s ease-in-out infinite}
+.xm-tree .tw:nth-child(2n){animation-delay:-.9s}
+.xm-tree .tw:nth-child(3n){animation-delay:-1.6s}
+@media(max-width:600px){html.xmas .xm-deco{height:clamp(96px,15vh,150px)}.xm-tree.r{display:none}.xm-tree.l{left:6px}.xm-santa{right:4px}}
+@media(max-height:620px){html.xmas .xm-deco{display:none}}
+/* cards: snow on top edge, red / green / orange accent bars */
+html.xmas .card::before{content:"";display:block;position:absolute;left:0;right:0;top:0;height:10px;z-index:3;pointer-events:none;opacity:.93;
+ background:
+ radial-gradient(circle at 11px 0,#f6f9fc 0 6px,transparent 6.6px) 0 0/24px 10px repeat-x,
+ radial-gradient(circle at 18px 0,#eef3f8 0 4px,transparent 4.6px) 0 0/37px 8px repeat-x,
+ linear-gradient(#f6f9fc,#f6f9fc) 0 0/100% 3px no-repeat}
+html.xmas .card:nth-child(3n+1){border-left-color:var(--xm-red)}
+html.xmas .card:nth-child(3n+2){border-left-color:var(--xm-green)}
+html.xmas .card:nth-child(3n+1) .card-accent{background:var(--xm-red)}
+html.xmas .card:nth-child(3n+2) .card-accent{background:var(--xm-green)}
+/* snow layer */
+#uc-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){#uc-snow{display:none}html.xmas .xm-lights::before,html.xmas .xm-lights::after,.xm-tree .tw{animation:none;opacity:.9}}
+/* ===== SYMMETRY: one photo column per screen size, so every price lands in the same spot ===== */
+.card-eyebrow{flex-wrap:nowrap}
+.card-eyebrow .card-origin{flex:1 1 0;min-width:0}
+.card-eyebrow > :last-child{margin-left:auto}
+.card-eyebrow .price-chips{justify-content:flex-end}
+.card .card-body:has(> img:not(.card-img-bar)),.card .card-body:has(> .coffee-img-wrap){display:flex;align-items:flex-start;gap:14px}
+.card .card-body > img:not(.card-img-bar),.card .card-body > .coffee-img-wrap{width:190px;min-width:190px;max-width:190px;margin-left:0;margin-right:0;flex:0 0 190px}
+#sec-beer .card .card-body > img{width:100px;min-width:100px;max-width:100px;flex-basis:100px}
+/* bigger bottles */
+.card img[src*="mountain-blast-blue"],.card img[src*="powerade-orange"]{height:310px}
+.card img[src*="SCOBYSUN_Kombucha"]{height:325px}
+@media(max-width:480px){
+  .card .card-body > img:not(.card-img-bar),.card .card-body > .coffee-img-wrap{width:140px;min-width:140px;max-width:140px;flex-basis:140px}
+  /* cans and bottles are slim, so they get a slimmer column and the text keeps its room */
+  .card .card-body > img.card-img-can,.card .card-body > img.card-img-bottle:not(.card-img-glass):not([src*="Orange_"]):not([src*="Grapefruit_fresh"]):not([src*="_banana"]):not([src*="Berry_mix"]):not([src*="Energy_mix"]):not([src*="Simple_protein"]):not([src*="Match"]):not([src*="Specials/"]),
+  #sec-beer .card .card-body > img{width:72px;min-width:72px;max-width:72px;flex-basis:72px}
+  .card img[src*="mountain-blast-blue"],.card img[src*="powerade-orange"]{height:190px}
+  .card img[src*="SCOBYSUN_Kombucha"]{height:200px}
+}
+.card-eyebrow .price-chips{flex-shrink:0}
+@media(max-width:480px){.card-eyebrow .price-chips{flex-direction:column;align-items:flex-end}}
+/* iPhone: keep the snow moving at the very top of the page */
+#uc-snow{z-index:110}
+html.xmas .nav-wrap{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,9,6,.985)}
+html.xmas .hero-orb,html.xmas .atm-orb{filter:none}
+/* ===== DRINKS + COFFEE STAGE: price in the middle, drinks on one vertical line filling equal boxes ===== */
+.card.stage{--s:1;--col:144;--axis:68;--cardh:306;display:flex}
+#sec-coffee .card.stage{--axis:76;--cardh:256}
+.card.stage .card-inner{flex:1;display:flex;min-width:0}
+.card.stage .card-body{display:block!important;position:relative;flex:1;padding:16px 12px 14px 16px!important;min-height:calc(var(--s)*var(--cardh)*1px)}
+.card.stage .card-text{width:calc(100% - (var(--col)*var(--s) - 12)*1px);--wa:max(50px, calc(var(--s)*(var(--cardh)/2 + (var(--gtop) - var(--mid))*var(--h))*1px - 22px))}
+.card.stage .wrap-a{float:right;width:0;height:var(--wa)}
+.card.stage .wrap-b{float:right;clear:right;width:max(0px, calc(var(--s)*(var(--axis) + var(--reach) - var(--col))*1px + 4px))}
+.card.stage .card-eyebrow .price-chips{flex-direction:column;align-items:flex-end;gap:4px}
+.card.stage .card-eyebrow .price-badge{white-space:nowrap}
+.card.stage .card-tags{margin-top:10px}
+.card.stage .card-origin{letter-spacing:.1em}
+.card.stage:has(img[src*="Strawberry_banana"]) .card-name{font-size:24px}
+.card.stage:has(img[src*="Mango_sunrise"]) .card-desc{margin-bottom:0}.card.stage:has(img[src*="Mango_sunrise"],img[src*="Strawberry_banana"]) .card-tags{margin-top:6px}
+.card.stage .card-body div[class*="img-wrap"]{display:contents!important}
+.card.stage .card-body img{position:absolute!important;margin:0!important;min-width:0!important;max-width:none!important;max-height:none!important;flex:none!important;
+  height:calc(var(--s)*var(--h)*1px)!important;width:calc(var(--s)*var(--h)*var(--ar)*1px)!important;
+  right:calc(var(--s)*(var(--axis) - (1 - var(--vc))*var(--h)*var(--ar))*1px);
+  top:calc(50% + 2px - var(--s)*var(--mid)*var(--h)*1px);
+  object-fit:contain;transform:scaleX(var(--sx))!important;transform-origin:calc(var(--vc)*100%) 50%!important}
+@media(max-width:379px){.card.stage{--s:.92;--cardh:328}#sec-coffee .card.stage{--cardh:263}}
+@media(min-width:481px){.card.stage{--s:1.18}}
+/* cans are small, so their boxes are a little shorter */
+.card.stage:has(img[src*="Coca-Cola"],img[src*="coca-cola"]){--cardh:262}
+@media(max-width:379px){.card.stage:has(img[src*="Coca-Cola"],img[src*="coca-cola"]){--cardh:282}}
+
+/* teas: every pot a step larger and centred in its box; the text column stays where it was */
+#sec-tea .card .card-body{gap:8px}
+#sec-tea .card .card-body > img{width:164px;min-width:164px;max-width:164px;flex-basis:164px;height:178px;margin:0 -16px 0 0;align-self:center}
+#sec-tea .card .card-tags{flex-wrap:nowrap;gap:4px;position:relative;z-index:1}
+#sec-tea .card .card-tags .tag{font-size:8px;letter-spacing:.03em;padding:3px 6px;white-space:nowrap}
+#sec-tea .card:has(img[src*="Sea_buckthorn"]) .card-name{white-space:nowrap;font-size:23px;position:relative;z-index:1}
+#sec-tea .card:has(img[src*="Winter_menu"]) .card-origin{min-width:172px;position:relative;z-index:1}
+#sec-tea .card:has(img[src*="Winter_menu"]) .card-body{min-height:262px}
+/* round 7 */
+#sec-tea .card .card-body > img[src*="Gyokuro"]{transform:scaleY(1.2)}
+#sec-tea .card .card-body > img[src*="Kuki-Hojicha"]{transform:translateX(6px) scale(1.13)}
+@media(min-width:481px){#sec-tea .card .card-body > img{width:214px;min-width:214px;max-width:214px;flex-basis:214px;height:214px}}
+/* beers a bit bigger */
+#sec-beer .card .card-body > img{height:216px;align-self:center}
+/* cookies larger and centred in their box */
+#sec-snacks .card .card-body > img[src*="Cookie"]{width:178px;min-width:178px;max-width:178px;flex-basis:178px;height:196px;margin:0 -24px 0 -14px;align-self:center}
+@media(min-width:481px){#sec-snacks .card .card-body > img[src*="Cookie"]{width:224px;min-width:224px;max-width:224px;flex-basis:224px;height:220px;margin:0 -20px 0 -14px}}
+/* ===== HOME PAGE: original elegant layout, type a step larger ===== */
+.hero .hero-venue{font-size:clamp(14px,2.6vw,17px)}
+.hero .hero-title img{height:min(150px,20vh)}
+.hero .hero-sub{font-size:clamp(22px,3.2vw,28px)}
+html.xmas .hero .xm-greet{font-size:clamp(25px,3.6vw,33px)}
+.hero .hero-hours-txt{font-size:clamp(13px,2vw,16px)}
+.hero .hero-wifi{font-size:clamp(11.5px,1.6vw,13.5px);letter-spacing:.24em}
+.hero .hero-enter button{font-size:clamp(12.5px,1.7vw,14.5px)}
+@media(min-width:481px){.hero .hero-title img{height:min(222px,25vh)}}
+/* spacing shrinks with the screen height so nothing is pushed off the top */
+.hero .hero-venue{margin-bottom:min(30px,2.6vh)}
+.hero .hero-orn{margin-bottom:min(34px,3vh)}
+.hero .hero-sub{margin-top:min(26px,2.6vh)}
+html.xmas .hero .xm-greet{margin-top:min(14px,1.4vh)}
+.hero .hero-hours{margin-top:min(32px,2.8vh)}
+.hero .hero-wifi{margin-top:min(18px,1.8vh)}
+.hero .hero-enter{margin-top:min(52px,4vh)}
+.hero .hero-scroll{margin-top:min(36px,2.6vh)}
+/* round 9 */
+/* winter teapots: placed by their own right edge (the handle) so they can grow up, down and left only */
+#sec-tea .card:has(img[src*="Winter_menu"]) {--v:calc(100vw * .35 + 61.5px);--res:156px}
+#sec-tea .card:has(img[src*="Winter_menu"]) .card-body{position:relative;padding:16px 22px;min-height:236px}
+#sec-tea .card:has(img[src*="Winter_menu"]) .card-text{flex:0 0 calc(100% - var(--res));min-width:0}
+#sec-tea .card .card-body > img[src*="Sea_buckthorn"],#sec-tea .card .card-body > img[src*="Berry_tea"]{position:absolute;transform:none;margin:0;min-width:0;max-width:none;flex:none}
+#sec-tea .card .card-body > img[src*="Sea_buckthorn"]{width:calc(var(--v) * 1.0553);height:calc(var(--v) * 1.1574);right:calc(3px - var(--v) * .02766);top:calc(50% - var(--v) * .5554)}
+#sec-tea .card .card-body > img[src*="Berry_tea"]{width:calc(var(--v) * 1.0377);height:calc(var(--v) * 1.1381);right:calc(2px - var(--v) * .0272);top:calc(50% - var(--v) * .5576)}
+@media(max-width:389px){#sec-tea .card:has(img[src*="Winter_menu"]) {--v:188px;--res:136px}#sec-tea .card:has(img[src*="Sea_buckthorn"]) .card-name{font-size:21px}}
+@media(max-width:367px){#sec-tea .card:has(img[src*="Winter_menu"]) {--v:184px;--res:128px}#sec-tea .card:has(img[src*="Sea_buckthorn"]) .card-name{font-size:20px}}
+@media(min-width:481px){#sec-tea .card:has(img[src*="Winter_menu"]) {--v:228px;--res:206px}}
+#sec-tea .card:has(img[src*="Winter_menu"]) {display:flex;flex-direction:column}
+#sec-tea .card:has(img[src*="Winter_menu"]) .card-inner{flex:1 0 auto;display:flex}
+#sec-tea .card:has(img[src*="Winter_menu"]) .card-body{flex:1;align-items:center}
+/* beers: taller bottles in shorter boxes (negative margins keep the text where it was) */
+#sec-beer .card .card-body > img{height:236px;margin-top:-14px;margin-bottom:-16px}
+#sec-snacks .card .card-body > img[src*="Cookie_pistachio"]{transform:scale(1.07)}
+.card.stage .card-body img[src*="Pina_colada"]{transform:scaleX(var(--sx)) scaleY(1.045) !important}
+/* round 10: Santa hat on the logo, only while Christmas is showing */
+.hero .hero-title img.xm-hat{display:none}
+html.xmas .hero .hero-title{position:relative;--lh:min(150px,20vh)}
+html.xmas .hero .hero-title img.xm-hat{display:block;position:absolute;pointer-events:none;width:calc(var(--lh)*.46);height:auto;left:calc(50% + var(--lh)*.128);top:calc(var(--lh)*-.207);filter:drop-shadow(0 3px 5px rgba(0,0,0,.55))}
+html.xmas .hero .hero-orn{margin-bottom:calc(min(34px,3vh) + min(12px,1.5vh))}
+@media(min-width:481px){html.xmas .hero .hero-title{--lh:min(222px,25vh)}html.xmas .hero .hero-orn{margin-bottom:calc(min(34px,3vh) + min(22px,2.8vh))}}
+/* round 12: tree and Santa beside the logo */
+.xm-side{display:none}
+html.xmas .hero .hero-title .xm-side{display:block;position:absolute;pointer-events:none;bottom:calc(var(--lh)*-.04);--gap:16px;--gap2:2px;--bulb:7px}
+html.xmas .hero .hero-title .xm-side img{display:block;width:100%;height:auto;filter:brightness(.96) drop-shadow(0 5px 8px rgba(0,0,0,.5))}
+html.xmas .hero .hero-title .xm-side.tree{right:calc(50% + var(--lh)*.453 + var(--gap));width:min(calc(50vw - var(--lh)*.453 - var(--gap) - 2px),calc(var(--lh)*.72))}
+html.xmas .hero .hero-title .xm-side.santa{left:calc(50% + var(--lh)*.61 + var(--gap2));width:min(calc(50vw - var(--lh)*.61 - var(--gap2) - 4px),calc(var(--lh)*.72))}
+html.xmas .hero .hero-title .xm-side.santa.go{animation:xmWalkIn var(--walk) linear both}
+html.xmas .hero .hero-title .xm-side.santa.go img{animation:xmStep .34s ease-in-out var(--steps) alternate;transform-origin:50% 100%}
+@media(min-width:700px){html.xmas .hero .hero-title .xm-side{--gap:54px;--gap2:30px;--bulb:11px}}
+@keyframes xmWalkIn{from{transform:translateX(var(--from))}to{transform:translateX(0)}}
+@keyframes xmStep{from{transform:translateY(0) rotate(-1.6deg)}to{transform:translateY(-4px) rotate(1.6deg)}}
+html.xmas{touch-action:manipulation}
+html.xmas .hero .hero-title{animation:none}html.xmas .hero .hero-title>img,html.xmas .hero .hero-title .xm-side.tree{animation:xmLogoIn .9s .35s ease both}@keyframes xmLogoIn{from{opacity:0}to{opacity:1}}
+.xm-bulbs,.xm-star{position:absolute;pointer-events:none}.xm-bulbs{inset:0}
+.xm-bulbs.b0{background:radial-gradient(circle var(--bulb) at 37.3% 62.0%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 46.1% 35.3%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 72.0% 61.4%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 61.2% 37.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 85.3% 78.6%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 18.1% 77.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 8.9% 80.2%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 76.3% 80.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%),radial-gradient(circle var(--bulb) at 81.7% 66.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,70,55,1) 30%,rgba(255,70,55,.55) 58%,rgba(255,70,55,0) 100%);animation:xmBulb 1.2s linear 0s infinite}
+.xm-bulbs.b1{background:radial-gradient(circle var(--bulb) at 63.3% 74.6%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 37.6% 74.5%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 36.4% 28.4%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 25.9% 80.4%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 60.1% 55.3%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 53.3% 66.1%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 72.5% 37.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 54.0% 71.4%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%),radial-gradient(circle var(--bulb) at 13.4% 68.0%,#fff 0,rgba(255,255,255,.95) 12%,rgba(255,200,60,1) 30%,rgba(255,200,60,.55) 58%,rgba(255,200,60,0) 100%);animation:xmBulb 1.2s linear -0.9s infinite}
+.xm-bulbs.b2{background:radial-gradient(circle var(--bulb) at 52.8% 43.6%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 31.9% 34.6%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 31.9% 43.0%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 42.7% 83.0%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 67.8% 82.8%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 45.6% 20.5%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 65.5% 51.2%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 51.6% 16.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%),radial-gradient(circle var(--bulb) at 78.3% 74.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(70,170,255,1) 30%,rgba(70,170,255,.55) 58%,rgba(70,170,255,0) 100%);animation:xmBulb 1.2s linear -0.6s infinite}
+.xm-bulbs.b3{background:radial-gradient(circle var(--bulb) at 57.2% 27.6%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%),radial-gradient(circle var(--bulb) at 28.1% 52.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%),radial-gradient(circle var(--bulb) at 24.7% 73.4%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%),radial-gradient(circle var(--bulb) at 26.4% 58.4%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%),radial-gradient(circle var(--bulb) at 36.5% 68.7%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%),radial-gradient(circle var(--bulb) at 45.2% 51.2%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%),radial-gradient(circle var(--bulb) at 48.5% 57.4%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%),radial-gradient(circle var(--bulb) at 54.0% 22.9%,#fff 0,rgba(255,255,255,.95) 12%,rgba(60,235,120,1) 30%,rgba(60,235,120,.55) 58%,rgba(60,235,120,0) 100%);animation:xmBulb 1.2s linear -0.3s infinite}
+@keyframes xmBulb{0%,30%{opacity:1}45%,85%{opacity:.06}100%{opacity:1}}
+.xm-reds.r0{background:radial-gradient(ellipse 6.16% 3.44% at 47.2% 59.2%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.68% 3.17% at 56.5% 45.8%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.12% 2.86% at 58.5% 34.6%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 4.24% 2.37% at 83.3% 63.1%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 2.64% 1.47% at 64.3% 25.0%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.44% 3.04% at 28.6% 37.7%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.60% 3.13% at 31.2% 55.8%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%);animation:xmRed .75s ease-in-out -0.0s infinite alternate}
+.xm-reds.r1{background:radial-gradient(ellipse 5.76% 3.21% at 67.2% 78.3%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.52% 3.08% at 59.8% 67.9%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.12% 2.86% at 42.4% 29.0%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 3.04% 1.70% at 35.8% 79.3%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 2.64% 1.47% at 43.6% 17.1%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.28% 2.95% at 71.5% 37.9%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%),radial-gradient(ellipse 5.28% 2.95% at 12.3% 72.2%,rgba(255,120,95,1) 0,rgba(255,35,30,.85) 55%,rgba(255,20,20,0) 100%);animation:xmRed .75s ease-in-out -0.75s infinite alternate}
+.xm-reds{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}@keyframes xmRed{0%,15%{opacity:0}85%,100%{opacity:1}}
+.xm-glint{position:absolute;left:36%;top:11.9%;width:18%;aspect-ratio:1;margin:-9% 0 0 -9%;pointer-events:none;opacity:0;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.85) 7%,rgba(190,225,255,.35) 18%,transparent 32%),linear-gradient(90deg,transparent,#fff,transparent) center/100% 1.5px no-repeat,linear-gradient(transparent,#fff,transparent) center/1.5px 100% no-repeat;animation:xmGlint 3.6s ease-in-out 2.2s infinite}
+@keyframes xmGlint{0%,100%{opacity:0;transform:scale(.2) rotate(0)}6%{opacity:1;transform:scale(1) rotate(30deg)}13%{opacity:0;transform:scale(.3) rotate(70deg)}}
+.xm-star{left:30%;top:-4%;width:41%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,currentColor 0,transparent 66%);opacity:.5;mix-blend-mode:screen;animation:xmStarCol 9s linear infinite,xmStarPulse .9s ease-in-out infinite alternate}
+@keyframes xmStarCol{0%,100%{color:#ffd35c}25%{color:#ff5a4d}50%{color:#5cb8ff}75%{color:#63e08a}}
+@keyframes xmStarPulse{from{opacity:.25}to{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.xm-reds,.xm-glint,.xm-bulbs,.xm-star,html.xmas .hero .hero-title .xm-side.santa,html.xmas .hero .hero-title .xm-side.santa img{animation:none!important}}
+/* round 14: lighter menu */
+html.xmas .quicknav.stuck .quicknav-pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(14,10,8,.88)}
+html.xmas body.uc-moving .card-glow,html.xmas body.uc-moving .card-glow *,html.xmas body.uc-moving .quicknav *,html.xmas body.uc-moving .xm-lights::before,html.xmas body.uc-moving .xm-lights::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -838,9 +1045,12 @@ img[src*="/Americano.png"],img[src*="/Cappuccino.png"],img[src$="/Latte.png"],im
   </div>
 </div>
 <script>
+// Stop the browser restoring a stale scroll position on refresh: every visit starts at the top.
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+
 let lang = 'en';
 let currentSection = 'drinks';
-const sectionScroll = {}; // remembers each tab's scroll position for the rest of this visit
+const sectionScroll = {}; // remembers each tab's scroll position ONLY while the guest is flipping between tabs inside the menu (goHome() clears it)
 // ═══ FIX (v2): TAB SWITCH LANDING MID-PAGE — the first fix here cached hero's position once at
 // page load to avoid crashing on a removed .hero, but that introduced a different bug: once
 // .hero is actually removed (v7 hero-removal, further down), the page gets SHORTER by hero's
@@ -849,9 +1059,29 @@ const sectionScroll = {}; // remembers each tab's scroll position for the rest o
 // whether .hero still exists each time. If it does, measure it (same as the original approach).
 // If it's gone, "top of tab" is just 0 — once hero's removed, the nav bar IS the top of the
 // document. (revert to a single cached constant to reintroduce this bug) ═══
+// ═══ FIX (v3): the hero is hidden with display:none (v7), never removed, so document.querySelector('.hero')
+// is ALWAYS truthy. A hidden element measures 0, so the old line returned the CURRENT scroll position,
+// i.e. "stay where you are", and tabs opened mid-page. The hero only counts as "above the menu" while it is
+// actually rendered (offsetHeight > 0). (revert to `hero ? ... : 0` to reintroduce the bug) ═══
 function getTopOfTab() {
   const hero = document.querySelector('.hero');
-  return hero ? hero.getBoundingClientRect().bottom + window.scrollY : 0;
+  return (hero && hero.offsetHeight > 0) ? hero.getBoundingClientRect().bottom + window.scrollY : 0;
+}
+
+// Accessibility: tabs, panels and headings for screen readers (re-run on every tab switch and after the menu renders)
+function syncTabsA11y() {
+  const nc = document.querySelector('.nav-cats');
+  if (nc) nc.setAttribute('role', 'tablist');
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', b.classList.contains('active') ? 'true' : 'false');
+  });
+  document.querySelectorAll('.section').forEach(s => s.setAttribute('role', 'tabpanel'));
+  document.querySelectorAll('.sec-title').forEach(t => { t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2'); });
+  const ht = document.querySelector('.hero-title');
+  if (ht) { ht.setAttribute('role', 'heading'); ht.setAttribute('aria-level', '1'); }
+  const nw = document.querySelector('.nav-wrap');
+  if (nw) { nw.setAttribute('role', 'navigation'); nw.setAttribute('aria-label', 'Menu sections'); }
 }
 
 function show(id, btn) {
@@ -863,6 +1093,7 @@ function show(id, btn) {
   const sec = document.getElementById('sec-' + id);
   sec.classList.add('visible');
   btn.classList.add('active');
+  syncTabsA11y();
 
   const hasVisited = id in sectionScroll;
   currentSection = id;
@@ -882,6 +1113,8 @@ function show(id, btn) {
 
 function setLang(l) {
   lang = l;
+  document.documentElement.lang = l;
+  try { localStorage.setItem('uc_lang', l); } catch (e) {}   // remember the guest's choice
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent === l.toUpperCase()));
   document.querySelectorAll('[data-' + l + ']').forEach(el => {
     const v = el.getAttribute('data-' + l);
@@ -901,7 +1134,7 @@ function setLang(l) {
 // own html{scroll-behavior:smooth}, so this now scrolls the same way a finger/mouse-wheel scroll
 // does, just faster. (was 'instant' — change back to 'instant' to revert to an immediate jump)
 function jumpToHeader(el) {
-  const navH = document.querySelector('.nav-wrap').offsetHeight;
+  const navH = document.querySelector('.nav-wrap').offsetHeight + (document.documentElement.classList.contains('xmas') ? 26 : 0); // +26 = Christmas lights depth (see xmas.css)
   const quicknav = document.querySelector('.section.visible .sec-desc.quicknav');
   const quicknavH = quicknav ? quicknav.offsetHeight : 0;
   const y = el.getBoundingClientRect().top + window.scrollY - navH - quicknavH - 8;
@@ -960,6 +1193,8 @@ function jumpToNamedHeader(label) {
   window.goHome = function () {
     hero.style.display = ''; // removing the inline override lets .hero{display:flex} apply again
     removed = false;
+    // forget every remembered tab position, so the next time the menu is opened each tab starts at its top
+    Object.keys(sectionScroll).forEach(k => delete sectionScroll[k]);
     window.scrollTo({top: 0, left: 0, behavior: 'instant'});
   };
   /* ═══ END FIX ═══ */
@@ -996,7 +1231,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncNavHei
 // leftover .stuck class for even one frame while waiting on the observer's own (slightly async)
 // callback.
 function recomputeQuicknavStuck() {
-  const navH = document.querySelector('.nav-wrap').offsetHeight;
+  const navH = document.querySelector('.nav-wrap').offsetHeight + (document.documentElement.classList.contains('xmas') ? 26 : 0); // +26 = Christmas lights depth (see xmas.css)
   document.querySelectorAll('.quicknav-sentinel').forEach(s => {
     const row = s.nextElementSibling;
     if (row) row.classList.toggle('stuck', s.getBoundingClientRect().top < navH);
@@ -1005,7 +1240,7 @@ function recomputeQuicknavStuck() {
 let quicknavObserver = null;
 function setupQuicknavStickyObserver() {
   if (quicknavObserver) quicknavObserver.disconnect();
-  const navH = document.querySelector('.nav-wrap').offsetHeight;
+  const navH = document.querySelector('.nav-wrap').offsetHeight + (document.documentElement.classList.contains('xmas') ? 26 : 0); // +26 = Christmas lights depth (see xmas.css)
   // NOTE: deliberately NOT using entry.isIntersecting here — it's false both when the sentinel has
   // scrolled above the nav line (row IS stuck) and when the sentinel hasn't been scrolled to yet
   // (row is nowhere near stuck, just off-screen below). Comparing the sentinel's own
@@ -1045,6 +1280,7 @@ function setOpenStatus() {
   const c = window.UC_HOURS ? hm(window.UC_HOURS.close) : 21 * 60 + 30;
   const isOpen = mins >= o && mins < c;
   badge.classList.toggle('is-closed', !isOpen);
+  badge.classList.add('is-ready');   // the badge stays hidden (CSS) until this first check has run, so it never flashes a wrong state
   statusEl.setAttribute('data-en', isOpen ? 'Open Now' : 'Closed Now');
   statusEl.setAttribute('data-ru', isOpen ? 'Открыто' : 'Закрыто');
   statusEl.innerHTML = statusEl.getAttribute('data-' + lang) || (isOpen ? 'Open Now' : 'Closed Now');
@@ -1060,6 +1296,15 @@ document.addEventListener('touchstart', (e) => {
   card.classList.add('card-glow');
 }, {passive: true});
 
+// Language: first visit follows the phone's language (Russian phones open in RU); the guest's own choice is remembered.
+(function () {
+  let l = '';
+  try { l = localStorage.getItem('uc_lang') || ''; } catch (e) {}
+  if (l !== 'en' && l !== 'ru') l = (navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+  if (l === 'ru') setLang('ru');
+})();
+syncTabsA11y();
+
 
 function selectBase(pill, group) {
   // Deselect all pills in the same group within the same card
@@ -1068,6 +1313,668 @@ function selectBase(pill, group) {
   sameGroupPills.forEach(p => p.classList.remove('selected'));
   pill.classList.add('selected');
 }
+</script>
+<script>
+// Christmas theme: decorations + snow. Switched by the admin panel (Firestore config/layout -> site.xmas / site.xmasUntil).
+(function () {
+  var LS = 'uc_xmas', built = false, on = false, snow = null;
+
+  function cyprusToday() {
+    try { return new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Nicosia'}).format(new Date()); } catch (e) { return ''; }
+  }
+  function isOn(site) {
+    site = site || {};
+    if (window.UC_TEST) {                       // test build only: ?xmas=on / ?xmas=off, and on by default
+      var q = (new URLSearchParams(location.search).get('xmas') || '').toLowerCase();
+      if (q === 'off') return false;
+      if (q !== 'live') return true;             // ?xmas=live follows the real admin settings
+    }
+    if (!site.xmas) return false;
+    var D = /^\d{4}-\d{2}-\d{2}$/, t = cyprusToday();
+    if (D.test(site.xmasFrom || '') && t < site.xmasFrom) return false;    // not started yet (start date is optional)
+    if (D.test(site.xmasUntil || '') && t > site.xmasUntil) return false;  // already finished (end date is optional)
+    return true;
+  }
+
+  var TREE = '<svg class="xm-tree __C__" viewBox="0 0 100 140" aria-hidden="true">' +
+    '<rect x="43" y="116" width="14" height="22" rx="2" fill="#5a3a22"/>' +
+    '<polygon points="50,60 92,124 8,124" fill="#1d6a44"/><polygon points="50,34 82,92 18,92" fill="#25805a"/><polygon points="50,12 72,56 28,56" fill="#2d9468"/>' +
+    '<path d="M50,12 L58,27 Q50,31 42,27 Z" fill="#f6f9fc"/><path d="M50,34 L62,55 Q50,60 38,55 Z" fill="#f6f9fc" opacity=".9"/><path d="M50,60 L66,88 Q50,94 34,88 Z" fill="#f6f9fc" opacity=".85"/>' +
+    '<polygon points="50,0 53,8 61,8 55,13 57,21 50,16 43,21 45,13 39,8 47,8" fill="#f3c74a"/>' +
+    '<circle class="tw" cx="44" cy="44" r="3.2" fill="#ff7a6b"/><circle class="tw" cx="58" cy="40" r="3" fill="#ffd35c"/>' +
+    '<circle class="tw" cx="36" cy="74" r="3.4" fill="#6db7ff"/><circle class="tw" cx="62" cy="80" r="3.2" fill="#ff7a6b"/><circle class="tw" cx="50" cy="70" r="3" fill="#ffd35c"/>' +
+    '<circle class="tw" cx="26" cy="108" r="3.4" fill="#ffd35c"/><circle class="tw" cx="46" cy="104" r="3.4" fill="#ff7a6b"/><circle class="tw" cx="68" cy="110" r="3.4" fill="#6db7ff"/><circle class="tw" cx="82" cy="116" r="3" fill="#ff7a6b"/>' +
+    '</svg>';
+
+  var SANTA = '<svg class="xm-santa" viewBox="0 0 120 130" aria-hidden="true">' +
+    '<circle cx="60" cy="80" r="31" fill="#f2c6a0"/>' +
+    '<path d="M28,80 Q30,122 60,126 Q90,122 92,80 Q82,98 60,98 Q38,98 28,80 Z" fill="#fbfbf8"/>' +
+    '<ellipse cx="49" cy="88" rx="13" ry="7" fill="#fbfbf8"/><ellipse cx="71" cy="88" rx="13" ry="7" fill="#fbfbf8"/>' +
+    '<circle cx="60" cy="82" r="5.5" fill="#e7977a"/>' +
+    '<circle cx="49" cy="72" r="2.8" fill="#2b1d14"/><circle cx="71" cy="72" r="2.8" fill="#2b1d14"/>' +
+    '<path d="M42,65 Q49,61 56,65 M64,65 Q71,61 78,65" stroke="#fbfbf8" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="40" cy="82" r="5" fill="#ee8a7a" opacity=".45"/><circle cx="80" cy="82" r="5" fill="#ee8a7a" opacity=".45"/>' +
+    '<g transform="translate(0,-12)"><path d="M26,62 Q26,22 62,16 Q92,14 98,40 Q112,40 114,58 Q110,66 100,60 Q98,66 94,64 Q62,70 26,62 Z" fill="#c8423a"/>' +
+    '<path d="M22,60 Q62,76 98,60 L100,70 Q62,86 20,70 Z" fill="#fbfbf8"/>' +
+    '<circle cx="114" cy="62" r="8" fill="#fbfbf8"/></g>' +
+    '</svg>';
+
+  function build() {
+    built = true;
+    var nav = document.querySelector('.nav-wrap');
+    if (nav && !nav.querySelector('.xm-lights')) {
+      var l = document.createElement('div'); l.className = 'xm-lights'; l.setAttribute('aria-hidden', 'true'); nav.appendChild(l);
+    }
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      var d = document.createElement('div'); d.className = 'xm-deco'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '';
+      hero.appendChild(d);
+      var title = hero.querySelector('.hero-title');
+      if (title) {
+        var hat = document.createElement('img'); hat.className = 'xm-hat'; hat.alt = ''; hat.setAttribute('aria-hidden', 'true');
+        hat.onerror = function () { if (/webp$/.test(hat.src)) hat.src = 'Images/Logo/santa-hat.png'; else hat.remove(); };
+        hat.src = 'Images/Logo/santa-hat.webp';
+        title.appendChild(hat);
+      }
+      if (title) {
+        [['tree', 'xmas-tree'], ['santa', 'xmas-santa']].forEach(function (it) {
+          var box = document.createElement('div'); box.className = 'xm-side ' + it[0]; box.setAttribute('aria-hidden', 'true');
+          var im = document.createElement('img'); im.className = 'xm-' + it[0] + '-img'; im.alt = '';
+          im.onerror = function () { if (/webp$/.test(im.src)) im.src = 'Images/Logo/' + it[1] + '.png'; else box.remove(); };
+          im.src = 'Images/Logo/' + it[1] + '.webp';
+          box.appendChild(im);
+          if (it[0] === 'santa') im.onload = function () {   // start with his front foot already on screen, same walking pace
+            var r = box.getBoundingClientRect(), from = Math.max(0, innerWidth - r.width * .38 - r.left), secs = from / (innerWidth * .55 / 3.4);
+            box.style.setProperty('--from', from + 'px'); box.style.setProperty('--walk', secs + 's');
+            box.style.setProperty('--steps', 2 * Math.max(1, Math.round(secs / .68))); box.classList.add('go');
+          };
+          if (it[0] === 'tree') ['xm-bulbs b0', 'xm-bulbs b1', 'xm-bulbs b2', 'xm-bulbs b3', 'xm-reds r0', 'xm-reds r1', 'xm-star'].forEach(function (cls) { var g = document.createElement('div'); g.className = cls; box.appendChild(g); });
+          if (it[0] === 'santa') { var gl = document.createElement('div'); gl.className = 'xm-glint'; box.appendChild(gl); }
+          title.appendChild(box);
+        });
+      }
+      var sub = hero.querySelector('.hero-sub');
+      if (sub) {
+        var g = document.createElement('div'); g.className = 'xm-greet';
+        g.setAttribute('data-en', 'Merry Christmas &amp; Happy New Year');
+        g.setAttribute('data-ru', 'С Рождеством и Новым годом!');
+        g.innerHTML = g.getAttribute('data-' + (typeof lang !== 'undefined' ? lang : 'en'));
+        sub.after(g);
+      }
+    }
+  }
+
+  // ---- snow: one small canvas, ~30fps, paused when the tab is hidden, off for reduced-motion / data-saver / single-core devices ----
+  function snowAllowed() {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (navigator.connection && navigator.connection.saveData) return false;
+    if (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 2) return false;
+    return true;
+  }
+  function startSnow() {
+    if (snow || !snowAllowed()) return;
+    var c = document.createElement('canvas'); c.id = 'uc-snow'; c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d'), W = 0, H = 0, kx = 1, ky = 1, flakes = [], raf = 0, last = 0, running = true;
+    var splats = [], bits = [], prints = [], down = null, fx = 0, fy = 0, funtil = 0, dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 600 ? 1.2 : 1.5), oldW = 0;
+    var blob = mkBlob(), flk = [mkCrystal(0), mkCrystal(1), mkCrystal(2), mkCrystal(3), mkCrystal(4), mkCrystal(5)], thumb = mkThumb(), ball = mkBall();
+    var landers = [], live = [];
+    function size() {
+      W = c.clientWidth || innerWidth; H = c.clientHeight || innerHeight;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      kx = W / (c.clientWidth || W); ky = H / (c.clientHeight || H);
+      if (oldW && oldW !== W) clearPiles();
+      oldW = W;
+      var n = W < 600 ? 46 : 90;
+      while (flakes.length < n) flakes.push(mk(true));
+      flakes.length = n;
+    }
+    function mk(anywhere) {
+      var q = kind();
+      return {x: Math.random() * W, y: anywhere ? Math.random() * H : -10, v: 16 + Math.random() * 18 + q.z * 1.2,
+              k: q.k, z: q.z, ph: Math.random() * 6.28, sw: 8 + Math.random() * 16, a: .55 + Math.random() * .4};
+    }
+    // the snowball splat is drawn once, then only stamped
+    function mkBlob() {
+      var s = document.createElement('canvas'); s.width = s.height = 96;
+      var g = s.getContext('2d');
+      function puff(x, y, r, a) {
+        var gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, 'rgba(255,255,255,' + a + ')'); gr.addColorStop(.62, 'rgba(240,247,255,' + a * .92 + ')'); gr.addColorStop(1, 'rgba(225,238,255,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+      }
+      var i, a, d;
+      puff(48, 48, 25, 1);
+      for (i = 0; i < 9; i++) { a = i / 9 * 6.283 + .3; d = 17 + (i % 3) * 5; puff(48 + Math.cos(a) * d, 48 + Math.sin(a) * d * .8, 9 + (i % 4) * 2.6, .95); }
+      for (i = 0; i < 11; i++) { a = i * 2.4; d = 35 + (i % 3) * 4; puff(48 + Math.cos(a) * d, 48 + Math.sin(a) * d * .8, 2.4 + (i % 3), .85); }
+      return s;
+    }
+    // fluffy flake sprites, drawn once
+    function canvas2(w, h) { var s = document.createElement('canvas'); s.width = w; s.height = h; return s; }
+    function dot(g, x, y, r, rgb, a) {
+      var gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); gr.addColorStop(.55, 'rgba(' + rgb + ',' + a * .8 + ')'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+    }
+    function mkCrystal(v) {                               // six-armed flake; each variant has its own branches and tilt
+      var s = canvas2(48, 48), g = s.getContext('2d'), i, j;
+      var B = [[[12, 7]], [[9, 6], [16, 5]], [[14, 8]], [[8, 4], [13, 6], [18, 4]], [[17, 7]], [[10, 8], [17, 3]]][v];
+      dot(g, 24, 24, 14, '215,235,255', .28);
+      g.translate(24, 24); g.rotate(v * .37); g.strokeStyle = '#fff'; g.lineCap = 'round';
+      for (i = 0; i < 6; i++) {
+        g.lineWidth = 3.4; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -21); g.stroke();
+        g.lineWidth = 2.5;
+        for (j = 0; j < B.length; j++) {
+          var at = B[j][0], len = B[j][1];
+          g.beginPath(); g.moveTo(-len * .75, -at - len * .66); g.lineTo(0, -at); g.lineTo(len * .75, -at - len * .66); g.stroke();
+        }
+        g.rotate(Math.PI / 3);
+      }
+      dot(g, 0, 0, v % 2 ? 6 : 4.5, '255,255,255', 1);
+      return s;
+    }
+    function mkBall() {                                    // the little round snowball
+      var s = canvas2(32, 32), g = s.getContext('2d');
+      dot(g, 16, 16, 16, '214,232,252', .9); dot(g, 15, 14, 12, '255,255,255', 1);
+      return s;
+    }
+    function kind() {                                      // k: -1 snowball, 0..5 crystal shape
+      var r = Math.random(), k = Math.random() * 6 | 0;
+      if (r < .34) return {k: -1, z: 3.5 + Math.random() * 3.5};
+      if (r < .60) return {k: k, z: 6 + Math.random() * 2.5};
+      if (r < .86) return {k: k, z: 9 + Math.random() * 3};
+      return {k: k, z: 14 + Math.random() * 3.5};
+    }
+    function sprite(k) { return k < 0 ? ball : flk[k]; }
+    function mkThumb() {                                  // frosty thumbprint
+      var s = canvas2(120, 148), g = s.getContext('2d'), cx = 60, cy = 74, i, k, a;
+      var gr = g.createRadialGradient(cx, cy, 4, cx, cy, 56);
+      gr.addColorStop(0, 'rgba(190,222,255,.42)'); gr.addColorStop(.75, 'rgba(190,222,255,.22)'); gr.addColorStop(1, 'rgba(190,222,255,0)');
+      g.fillStyle = gr; g.save(); g.translate(cx, cy); g.scale(.82, 1.12); g.translate(-cx, -cy); g.beginPath(); g.arc(cx, cy, 56, 0, 6.2832); g.fill(); g.restore();
+      g.strokeStyle = 'rgba(236,247,255,.92)'; g.lineCap = 'round';
+      for (k = 1; k <= 9; k++) {
+        g.lineWidth = 2.6 - k * .1; g.beginPath();
+        var pen = false;
+        for (i = 0; i <= 64; i++) {
+          a = i / 64 * 6.2832;
+          var rr = k * 4.7 + Math.sin(3 * a + k * 1.7) * 1.3, x = cx + Math.cos(a) * rr * .86, y = cy - (9 - k) * 1.1 + Math.sin(a) * rr * 1.14;
+          if (Math.sin(a * 5 + k * 2.9) > .86) pen = false;       // broken ridges, like a real print
+          else if (pen) g.lineTo(x, y); else { g.moveTo(x, y); pen = true; }
+        }
+        g.stroke();
+      }
+      g.lineWidth = 1.3; g.strokeStyle = 'rgba(215,237,255,.75)';
+      for (i = 0; i < 30; i++) {                             // frost needles around the edge
+        a = i * 2.39996; var x0 = cx + Math.cos(a) * 44, y0 = cy + Math.sin(a) * 60, len = 5 + (i % 4) * 2.5;
+        var x1 = x0 + Math.cos(a) * len, y1 = y0 + Math.sin(a) * len;
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1);
+        g.moveTo((x0 + x1) / 2, (y0 + y1) / 2); g.lineTo((x0 + x1) / 2 + Math.cos(a + .9) * len * .45, (y0 + y1) / 2 + Math.sin(a + .9) * len * .45); g.stroke();
+      }
+      return s;
+    }
+    function drawPrints(dt) {
+      for (var i = prints.length - 1; i >= 0; i--) {
+        var q = prints[i]; q.t += dt;
+        if (q.t > 2.8) { prints.splice(i, 1); continue; }
+        var melt = Math.max(0, (q.t - 1.1) / 1.7), grow = q.t < .14 ? .7 + q.t * 2.2 : 1;
+        if (q.tail) drawSmear(q, dt, melt);
+        ctx.globalAlpha = (1 - melt) * Math.min(1, .4 + q.t * 5);
+        ctx.save(); ctx.translate(q.x, q.y + melt * 10); ctx.rotate(q.rot); ctx.scale(grow, grow * (1 - melt * .12));
+        ctx.drawImage(thumb, -30, -37, 60, 74); ctx.restore();
+      }
+    }
+    function touch(x, y, g) {                             // every swipe
+      prints.push({g: g, x: x, y: y, t: 0, rot: Math.random() * .7 - .35});
+      if (prints.length > 10) prints.shift();
+      var drips = [];
+      for (var i = 0; i < 2; i++) drips.push({dx: i ? 9 + Math.random() * 4 : -9 - Math.random() * 4, len: 10 + Math.random() * 20, w: 3.5 + Math.random() * 1.5, wait: .8 + Math.random() * .5, gone: false});
+      splats.push({g: g, x: x, y: y + 14, t: 0, rot: 0, drips: drips, bare: true});
+      for (i = 0; i < 6; i++) {
+        var a = Math.random() * 6.283, sp = 60 + Math.random() * 120;
+        bits.push({g: g, x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30, r: 1 + Math.random() * 1.8, t: 0, life: 1.2 + Math.random(), ph: Math.random() * 6.28});
+      }
+      if (splats.length > 12) splats.shift();
+      if (bits.length > 110) bits.splice(0, bits.length - 110);
+    }
+    // ---- snow settling on the drinks and their names (stamps add up, nothing is redrawn) ----
+    var piles = new Map(), seen = new Set(), shown = new Set(), lastScroll = performance.now() + 1200, lastPile = 0, io = null, mo = null, moT = 0;
+    var TARGETS = '.card img, .card .card-name, .sec-title, .hero-venue, .hero-title img, .hero-sub, .xm-greet, .hero-hours, .hero-wifi, .hero-enter button';
+    function watch() {
+      document.querySelectorAll(TARGETS).forEach(function (el) {
+        if (!seen.has(el)) { seen.add(el); io.observe(el); }
+      });
+    }
+    function onScroll() { lastScroll = performance.now(); }
+    function clearPiles() { piles.forEach(function (p) { if (p.cv) p.cv.remove(); }); piles.clear(); landers = []; }
+    function sig(el) { return (el.tagName === 'IMG' ? el.currentSrc : el.textContent) + '|' + el.offsetLeft + ',' + el.offsetTop + ',' + el.offsetWidth + ',' + el.offsetHeight; }
+    function textLines(el) {                               // every letter's position, grouped line by line
+      var cs = getComputedStyle(el), er = el.getBoundingClientRect(), rg = document.createRange(), lines = [];
+      var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node;
+      while ((node = tw.nextNode())) {
+        var st = getComputedStyle(node.parentElement);
+        for (var i = 0; i < node.length; i++) {
+          var ch = node.data[i];
+          if (!ch.trim()) continue;
+          rg.setStart(node, i); rg.setEnd(node, i + 1);
+          var r = rg.getClientRects()[0];
+          if (!r) continue;
+          if (st.textTransform === 'uppercase') ch = ch.toUpperCase();
+          var y = r.top - er.top, line = null;
+          for (var j = 0; j < lines.length; j++) if (Math.abs(lines[j].y - y) < r.height * .5) { line = lines[j]; break; }
+          if (!line) { line = {y: y, c: []}; lines.push(line); }
+          line.c.push({ch: ch, x: r.left - er.left, y: y, h: r.height, font: st.fontStyle + ' ' + st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily, fs: parseFloat(st.fontSize)});
+        }
+      }
+      return lines;
+    }
+    function surface(a, w, y0, y1) {                       // the first solid pixel of every column = where snow can rest
+      var top = new Int16Array(w), cols = [], x, y;
+      for (x = 0; x < w; x++) {
+        top[x] = -1;
+        for (y = y0; y < y1 - 1; y++) if (a[(y * w + x) * 4 + 3] > 110 && a[((y + 1) * w + x) * 4 + 3] > 110) { top[x] = y; cols.push(x); break; }
+      }
+      return cols.length ? {top: top, cols: cols, hg: new Float32Array(w)} : null;
+    }
+    function makePile(el) {
+      var isImg = el.tagName === 'IMG', isBox = el.matches('.hero-hours, .hero-enter button'), isCard = isImg && !!el.closest('.card');
+      var w = el.offsetWidth, h = el.offsetHeight, p = {sig: sig(el), cv: null};
+      if (!w || !h || !el.offsetParent || (isImg && !(el.complete && el.naturalWidth))) return null;
+      var off = canvas2(w, h), g = off.getContext('2d', {willReadFrequently: true}), cs = getComputedStyle(el), layers = [], left = [], right = [], a, i, x, y;
+      function read() { try { return g.getImageData(0, 0, w, h).data; } catch (e) { return null; } }
+      function add(l) { if (l) layers.push(l); }
+      if (isImg) {
+        var dw = w, dh = h, ox = 0, oy = 0;
+        if (cs.objectFit === 'contain') {
+          var k = Math.min(w / el.naturalWidth, h / el.naturalHeight), pos = cs.objectPosition.split(' ');
+          dw = el.naturalWidth * k; dh = el.naturalHeight * k;
+          ox = (w - dw) * (parseFloat(pos[0]) / 100); oy = (h - dh) * (parseFloat(pos[1]) / 100);
+        }
+        g.drawImage(el, ox, oy, dw, dh);
+        if (!(a = read())) return p;
+        var from = -1;                                       // separate bands (URBAN / COURT) each catch their own snow
+        for (y = 0; y <= h; y++) {
+          var solid = false;
+          if (y < h) for (x = 0; x < w; x++) if (a[(y * w + x) * 4 + 3] > 110) { solid = true; break; }
+          if (solid && from < 0) from = y;
+          if (!solid && from >= 0) { if (y - from > 4) add(surface(a, w, from, y)); from = -1; }
+        }
+        var hat = el.matches('.hero-title img:not(.xm-hat)') && el.parentNode.querySelector('.xm-hat');
+        if (hat && layers[0]) {                              // nothing should pile on letters that are under the hat
+          var er = el.getBoundingClientRect(), hr = hat.getBoundingClientRect(), t = layers[0].top;
+          layers[0].cols = layers[0].cols.filter(function (cx) {
+            var px = er.left + cx, py = er.top + t[cx];
+            var under = px > hr.left && px < hr.right && py > hr.top - 6 && py < hr.bottom;
+            if (under) t[cx] = -1;
+            return !under;
+          });
+          if (!layers[0].cols.length) layers.shift();
+        }
+        if (isCard) for (y = 0; y < h; y += 2) {
+          for (x = 0; x < w; x++) if (a[(y * w + x) * 4 + 3] > 110) { left.push([x, y]); break; }
+          for (x = w - 1; x >= 0; x--) if (a[(y * w + x) * 4 + 3] > 110) { right.push([x, y]); break; }
+        }
+      } else if (isBox) {
+        var rad = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, h / 2, w / 2);
+        g.fillStyle = '#000'; g.beginPath(); g.moveTo(rad, 0); g.arcTo(w, 0, w, h, rad); g.arcTo(w, h, 0, h, rad); g.arcTo(0, h, 0, 0, rad); g.arcTo(0, 0, w, 0, rad); g.fill();
+        if (!(a = read())) return p;
+        add(surface(a, w, 0, h));
+      } else {
+        var lines = textLines(el);
+        for (i = 0; i < lines.length && i < 4; i++) {
+          g.clearRect(0, 0, w, h); g.textBaseline = 'alphabetic'; g.fillStyle = '#000';
+          lines[i].c.forEach(function (c) {
+            g.font = c.font;
+            var m = g.measureText(c.ch), asc = m.fontBoundingBoxAscent || c.fs * .95, desc = m.fontBoundingBoxDescent || c.fs * .3;
+            g.fillText(c.ch, c.x, c.y + (c.h - asc - desc) / 2 + asc);
+          });
+          if (!(a = read())) return p;
+          add(surface(a, w, 0, h));
+        }
+      }
+      if (!layers.length) return p;
+      var P = 16, d = dpr, cv = canvas2(Math.round((w + 2 * P) * d), Math.round((h + 2 * P) * d));
+      cv.className = 'uc-pile'; cv.setAttribute('aria-hidden', 'true');
+      cv.style.cssText = 'position:absolute;margin:0;padding:0;border:0;pointer-events:none;z-index:4;max-width:none;max-height:none;left:' + (el.offsetLeft - P) + 'px;top:' + (el.offsetTop - P) + 'px;width:' + (w + 2 * P) + 'px;height:' + (h + 2 * P) + 'px';
+      if (cs.transform !== 'none') {                          // follow the same stretch as the picture
+        var o = cs.transformOrigin.split(' ');
+        cv.style.transform = cs.transform; cv.style.transformOrigin = (parseFloat(o[0]) + P) + 'px ' + (parseFloat(o[1]) + P) + 'px';
+      }
+      var cg = cv.getContext('2d'); cg.setTransform(d, 0, 0, d, P * d, P * d);
+      p.w = w; p.h = h;
+      el.offsetParent.appendChild(cv);
+      var total = layers.reduce(function (n, l) { return n + l.cols.length; }, 0);
+      var big = isCard, hatImg = el.matches('.xm-hat'), logo = isImg && !isCard && !hatImg;
+      p.cv = cv; p.g = cg; p.layers = layers; p.total = total;
+      p.cap = big ? 10 : (logo || hatImg ? 9 : 6); p.hatImg = hatImg;               // biggest a settled flake may be
+      p.max = big ? Math.max(5, Math.min(8, total * .09)) : (logo || hatImg ? 4 : (el.matches('.sec-title') ? 3 : 2));
+      p.lim = Math.round(total * (big ? 1.1 : (logo || hatImg ? .6 : .24)));
+      p.rate = big || logo ? 1 : (isBox ? .6 : .35);               // flakes sent down per tick
+      p.lift = isImg || isBox ? .14 : .42;
+      p.n = 0;
+      return p;
+    }
+    function room(p, l, x) {                                // can a flake rest on this column?
+      var t = l.top, w = t.length;
+      if (t[x] < 0 || l.hg[x] >= p.max * (.55 + Math.random() * .45)) return false;
+      var lo = Math.max(0, x - 3), hi = Math.min(w - 1, x + 3), slope = (t[lo] < 0 || t[hi] < 0) ? 14 : Math.abs(t[hi] - t[lo]);
+      return Math.random() < 1 / (1 + slope * slope / 40);              // steep sides hold less snow
+    }
+    function land(p, l, x, k, z) {                          // the flake that arrived stays exactly there
+      var t = l.top, hg = l.hg, w = t.length, sz = Math.min(z * (k < 0 ? 1 : .8), p.cap), i;
+      p.g.globalAlpha = .82 + Math.random() * .18;
+      p.g.drawImage(sprite(k), x - sz / 2, t[x] - hg[x] - sz * p.lift - sz / 2, sz, sz);
+      var R = Math.ceil(sz / 2);
+      for (i = -R; i <= R; i++) { var q = x + i; if (q >= 0 && q < w && t[q] >= 0 && Math.abs(t[q] - t[x]) < 9) hg[q] += sz * .28 * (1 - Math.abs(i) / (R + 1)); }
+      p.n++;
+    }
+    function send(el, p) {                                  // drop one flake aimed at this drink / word
+      var pick = Math.random() * p.total, li = 0;
+      while (li < p.layers.length - 1 && pick > p.layers[li].cols.length) pick -= p.layers[li++].cols.length;
+      var l = p.layers[li];
+      for (var tries = 0; tries < 8; tries++) {
+        var x = l.cols[Math.random() * l.cols.length | 0];
+        if (!room(p, l, x)) continue;
+        var q = kind();
+        if (p.hatImg && Math.random() < .6) q = {k: -1, z: 3.5 + Math.random() * 3.5};     // mostly snowballs on the hat
+        var from = 45 + Math.random() * 120;
+        landers.push({el: el, p: p, l: l, x: x, k: q.k, z: q.z, from: from, off: -from, v: 34 + Math.random() * 30, ph: Math.random() * 6.28, sw: 5 + Math.random() * 12, age: 0});
+        return;
+      }
+    }
+    function measure() {                                    // where the snowy things are on screen right now
+      live = [];
+      shown.forEach(function (el) {
+        var p = piles.get(el);
+        if (!p || !p.cv) return;
+        var R = el.getBoundingClientRect();
+        live.push({el: el, p: p, x: R.left, y: R.top, sx: R.width / p.w || 1, sy: R.height / p.h || 1});
+      });
+    }
+    function catchFlake(f, x, prevY) {                      // a passing flake touching a surface settles there
+      for (var i = 0; i < live.length; i++) {
+        var a = live[i], p = a.p, lx = Math.floor((x - a.x) / a.sx);
+        if (lx < 0 || lx >= p.w || p.n >= p.lim) continue;
+        for (var j = 0; j < p.layers.length; j++) {
+          var l = p.layers[j];
+          if (l.top[lx] < 0) continue;
+          var sy = a.y + (l.top[lx] - l.hg[lx]) * a.sy;
+          if (prevY < sy && f.y >= sy && room(p, l, lx)) { land(p, l, lx, f.k, f.z); return true; }
+        }
+      }
+      return false;
+    }
+    function drawLanders(dt) {
+      for (var i = landers.length - 1; i >= 0; i--) {
+        var m = landers[i], a = null;
+        for (var j = 0; j < live.length; j++) if (live[j].el === m.el && live[j].p === m.p) { a = live[j]; break; }
+        if (!a) { landers.splice(i, 1); continue; }
+        m.age += dt; m.off += m.v * dt; m.ph += dt * 1.6;
+        if (m.off >= 0) { if (m.p.n < m.p.lim) land(m.p, m.l, m.x, m.k, m.z); landers.splice(i, 1); continue; }
+        var lx = m.x + Math.sin(m.ph) * m.sw * (-m.off / m.from);
+        var ly = m.l.top[m.x] - m.l.hg[m.x] + m.off - Math.min(m.z, m.p.cap) * m.p.lift;
+        ctx.globalAlpha = Math.min(.95, m.age * 2.5);
+        ctx.drawImage(sprite(m.k), a.x + lx * a.sx - m.z / 2, a.y + ly * a.sy - m.z / 2, m.z, m.z);
+      }
+    }
+    function pileTick(t) {
+      if (t - lastPile < 330) return;
+      lastPile = t;
+      if (t - lastScroll < 900) return;                       // only settles while the page is resting
+      if (piles.size > 24) piles.forEach(function (v, el) {      // keep phone memory in check: forget the oldest off-screen ones
+        if (piles.size > 18 && !shown.has(el)) { if (v.cv) v.cv.remove(); piles.delete(el); }
+      });
+      var made = false;
+      shown.forEach(function (el) {
+        var p = piles.get(el);
+        if (p && p.sig !== sig(el)) { if (p.cv) p.cv.remove(); piles.delete(el); p = null; }
+        if (!p) {
+          if (made) return;
+          if (el.tagName === 'IMG' && el.decode && el._ucDec !== 2) {   // decode pictures off the main thread first
+            if (!el._ucDec) { el._ucDec = 1; el.decode().then(function () { el._ucDec = 2; }, function () { el._ucDec = 2; }); }
+            return;
+          }
+          made = true; p = makePile(el); if (!p) return; piles.set(el, p);
+        }
+        if (p.cv && p.n < p.lim && landers.length < 40 && Math.random() < p.rate) send(el, p);
+      });
+    }
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) shown.add(e.target); else shown.delete(e.target); }); }, {threshold: .6});
+      mo = new MutationObserver(function () { clearTimeout(moT); moT = setTimeout(watch, 300); });
+      mo.observe(document.body, {childList: true, subtree: true});
+      watch();
+      document.addEventListener('scroll', onScroll, {passive: true, capture: true});
+    }
+    function burst(x, y) {
+      var drips = [], i;
+      for (i = 0; i < 3; i++) drips.push({dx: (i - 1) * 11 + (Math.random() * 6 - 3), len: 14 + Math.random() * 32, w: 4.5 + Math.random() * 2.5, wait: .25 + Math.random() * .35, gone: false});
+      splats.push({x: x, y: y, t: 0, rot: Math.random() * 6.28, drips: drips});
+      if (splats.length > 12) splats.shift();
+      for (i = 0; i < 14; i++) {
+        var a = Math.random() * 6.283, sp = 70 + Math.random() * 190;
+        bits.push({x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, r: 1 + Math.random() * 2.6, t: 0, life: 1.6 + Math.random() * 1.6, ph: Math.random() * 6.28});
+      }
+      if (bits.length > 110) bits.splice(0, bits.length - 110);
+    }
+    function drawSplats(dt) {
+      for (var i = splats.length - 1; i >= 0; i--) {
+        var s = splats[i]; s.t += dt;
+        if (s.t > 2.6) { splats.splice(i, 1); continue; }
+        var melt = Math.max(0, (s.t - .55) / 2.05), pop = s.t < .1 ? .45 + s.t * 7 : Math.max(1, 1.15 - (s.t - .1) * 1.5);
+        var alpha = 1 - melt * melt;
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = ctx.fillStyle = '#eef6ff'; ctx.lineCap = 'round';
+        for (var j = 0; j < s.drips.length; j++) {
+          var d = s.drips[j], p = Math.min(1, Math.max(0, (s.t - d.wait) / 1.2));
+          if (!p) continue;
+          var x = s.x + d.dx, top = s.y + 4 + melt * 10, end = s.y + 14 + d.len * p * (2 - p);
+          ctx.lineWidth = d.w * (1 - p * .62); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, Math.max(top, end)); ctx.stroke();
+          if (!d.gone) { ctx.beginPath(); ctx.arc(x, end, d.w * .72, 0, 6.2832); ctx.fill(); }
+          if (p === 1 && !d.gone) { d.gone = true; bits.push({x: x, y: end, vx: 0, vy: 20, r: d.w * .62, t: 0, life: 2.6, ph: Math.random() * 6.28}); }
+        }
+        if (s.bare) continue;
+        ctx.save();
+        ctx.translate(s.x, s.y + melt * 16);
+        ctx.scale(pop * (1 - melt * .3), pop * (1 - melt * .62));
+        ctx.rotate(s.rot * (1 - melt));
+        ctx.drawImage(blob, -34, -34, 68, 68);
+        ctx.restore();
+      }
+    }
+    function drawBits(dt) {
+      ctx.fillStyle = '#fff';
+      var drag = Math.exp(-3 * dt);
+      for (var i = bits.length - 1; i >= 0; i--) {
+        var b = bits[i]; b.t += dt;
+        b.vx *= drag; b.vy = b.vy * drag + 115 * dt; b.ph += dt * 2;
+        b.x += (b.vx + Math.sin(b.ph) * 9) * dt; b.y += b.vy * dt;
+        if (b.t > b.life || b.y > H + 8) { bits.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.min(.92, (b.life - b.t) * 1.4);
+        var big = b.r > 2.2, bz = big ? 4 + b.r * 3.2 : 2 + b.r * 2.4; ctx.drawImage(big ? flk[(b.r * 17 | 0) % 6] : ball, b.x - bz / 2, b.y - bz / 2, bz, bz);
+      }
+    }
+    function frame(t) {
+      raf = requestAnimationFrame(frame);
+      pileTick(t);
+      var busy = splats.length || bits.length || prints.length || t < funtil;
+      if (t - last < (busy && t - lastScroll > 120 ? 15 : 33)) return;
+      var dt = Math.min((t - last) / 1000, .1); last = t;
+      ctx.clearRect(0, 0, W, H);
+      var touching = t < funtil, settling = t - lastScroll > 250;
+      if (settling || landers.length) measure();
+      ctx.fillStyle = '#fff';
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        var prevY = f.y;
+        f.y += f.v * dt; f.ph += dt * .9;
+        if (f.y > H + 10) { flakes[i] = f = mk(false); prevY = f.y; }
+        var x = f.x + Math.sin(f.ph) * f.sw;
+        if (touching) {                                  // flakes get out of the finger's way
+          var ox = x - fx, oy = f.y - fy, q = ox * ox + oy * oy;
+          if (q < 8100 && q > .01) {
+            var dist = Math.sqrt(q), push = (1 - dist / 90) * 260 * dt;
+            f.x += ox / dist * push; f.y += oy / dist * push; x += ox / dist * push;
+            if (f.x < -30) f.x += W + 50; else if (f.x > W + 30) f.x -= W + 50;
+          }
+        }
+        if (settling && catchFlake(f, x, prevY)) { flakes[i] = mk(false); continue; }
+        ctx.globalAlpha = f.a;
+        ctx.drawImage(sprite(f.k), x - f.z / 2, f.y - f.z / 2, f.z, f.z);
+      }
+      drawLanders(dt);
+      drawPrints(dt);
+      drawSplats(dt);
+      drawBits(dt);
+    }
+    // finger / mouse: listen on the page (the snow layer itself never blocks a tap)
+    function at(x, y) { var r = c.getBoundingClientRect(); return [(x - r.left) * kx, (y - r.top) * ky]; }   // screen point -> canvas point
+    function point(x, y) { var p = at(x, y); fx = p[0]; fy = p[1]; funtil = performance.now() + 250; }
+    var multi = false, gid = 0, pend = null, first = 0, span = null;
+    function apart(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+    function zoomed() { return window.visualViewport && window.visualViewport.scale > 1.15; }
+    function flush() {                                      // the print waits a blink, in case a second finger lands
+      if (!pend) return;
+      clearTimeout(pend.tm); touch(pend.x * kx, pend.y * ky, pend.g); pend = null;
+    }
+    function press(x, y, time) {
+      flush();
+      down = {x: x, y: y, t: time, px: x, py: y, g: ++gid}; point(x, y);
+      var p = at(x, y); touch(p[0], p[1], gid);
+      down.print = prints[prints.length - 1];
+    }
+    function abort() {                                      // pinch / zoom: take back anything this gesture made
+      multi = true;
+      if (pend) { clearTimeout(pend.tm); pend = null; }
+      var keep = function (o) { return !(o.g >= first); };
+      if (first) { prints = prints.filter(keep); splats = splats.filter(keep); bits = bits.filter(keep); }
+      down = null; funtil = 0;
+    }
+    function release(target, x, y, time) {
+      flush();
+      var d = down; down = null;
+      if (d && d.print) fling(d.print);
+      if (!d || time - d.t > 600 || Math.abs(x - d.x) > 10 || Math.abs(y - d.y) > 10) return;   // that was a scroll: print only
+      var el = target && target.closest ? target : null;
+      if (el && el.closest('.quicknav, .sec-desc-link')) return;                                  // sub-sections: print only
+      if (el && !el.closest('.cat-btn') && el.closest('button,a,input,select,textarea,label,[onclick]')) return;
+      var q = at(x, y); burst(q[0], q[1]);                                                                      // empty space and main tabs
+    }
+    function smear(q, x, y) {                              // drag the print along, leaving its ridges behind
+      var p = at(x, y), now = performance.now();
+      if (!q.tail) {
+        if (Math.hypot(p[0] - q.x, p[1] - q.y) < 12) return;
+        q.tail = [[q.x, q.y, now]]; q.moves = [[q.x, q.y, now]];
+      }
+      var end = q.tail[q.tail.length - 1];
+      if (Math.hypot(p[0] - end[0], p[1] - end[1]) >= 9) q.tail.push([p[0], p[1], now]);
+      if (q.tail.length > 28) q.tail.shift();
+      q.x = p[0]; q.y = p[1]; q.t = Math.min(q.t, .5);
+      q.moves.push([p[0], p[1], now]);
+      while (q.moves.length > 2 && now - q.moves[0][2] > 100) q.moves.shift();
+    }
+    function fling(q) {                                     // finger lifted mid-swipe: the smudge keeps going that way
+      if (!q || !q.moves) return;
+      var a = q.moves[0], b = q.moves[q.moves.length - 1], dt = (b[2] - a[2]) / 1000;
+      if (dt <= 0 || performance.now() - b[2] > 90) return;
+      var vx = (b[0] - a[0]) / dt * .55, vy = (b[1] - a[1]) / dt * .55, sp = Math.hypot(vx, vy), k = sp > 900 ? 900 / sp : 1;
+      q.vx = vx * k; q.vy = vy * k;
+    }
+    function drawSmear(q, dt, melt) {
+      var now = performance.now(), T = q.tail;
+      if (q.vx || q.vy) {                                   // coasting, slowing down
+        q.x += q.vx * dt; q.y += q.vy * dt;
+        var drag = Math.exp(-3.2 * dt); q.vx *= drag; q.vy *= drag;
+        if (Math.hypot(q.vx, q.vy) < 25) q.vx = q.vy = 0; else T.push([q.x, q.y, now]);
+        if (T.length > 28) T.shift();
+      }
+      while (T.length && now - T[0][2] > 800) T.shift();    // the old end of the streak melts first
+      if (!T.length) return;
+      var pts = T.concat([[q.x, q.y, now]]), n = pts.length, dx = q.x - pts[0][0], dy = q.y - pts[0][1], len = Math.hypot(dx, dy);
+      if (len < 6) return;
+      var nx = -dy / len, ny = dx / len, lanes = [-17, -8, 1, 10, 18];
+      ctx.strokeStyle = '#eef7ff'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (var c3 = 0; c3 < 3; c3++) {                       // three steps: faint at the tail, brighter by the finger
+        var from = Math.floor(c3 * (n - 1) / 3), to = Math.floor((c3 + 1) * (n - 1) / 3);
+        if (to <= from) continue;
+        ctx.globalAlpha = (1 - melt) * (.1 + c3 * .12); ctx.lineWidth = 1.1 + c3 * .6;
+        ctx.beginPath();
+        for (var l = 0; l < lanes.length; l++) {
+          var o = lanes[l] * (.55 + c3 * .2);
+          for (var i = from; i <= to; i++) { var w = o + Math.sin(i * .9 + l * 2.1) * 1.6; ctx[i === from ? 'moveTo' : 'lineTo'](pts[i][0] + nx * w, pts[i][1] + ny * w); }
+        }
+        ctx.stroke();
+      }
+      for (var k = n - 4, seen = 0; k >= 0 && seen < 4; k -= 4, seen++) {   // fading print outlines along the path
+        ctx.globalAlpha = (1 - melt) * (.55 - seen * .11);
+        ctx.save(); ctx.translate(pts[k][0], pts[k][1]); ctx.rotate(q.rot); ctx.drawImage(thumb, -27, -33, 54, 66); ctx.restore();
+      }
+    }
+    function trail(x, y) {                                  // one print per touch; swiping smudges that same print
+      point(x, y);
+      if (down && down.print) smear(down.print, x, y);
+    }
+    function tstart(e) {
+      if (zoomed()) { abort(); return; }
+      if (e.touches.length === 1) { multi = false; first = gid + 1; span = null; }
+      else if (span === null) span = apart(e.touches);
+      var p = e.changedTouches[0]; if (p && !multi) press(p.clientX, p.clientY, e.timeStamp);
+    }
+    function tmove(e) {
+      if (e.touches.length > 1) {   // two quick taps are fine; fingers moving apart or together is a zoom
+        if (!multi && span !== null && Math.abs(apart(e.touches) - span) > 22) abort();
+        return;
+      }
+      var p = e.changedTouches[0]; if (p && !multi) trail(p.clientX, p.clientY);
+    }
+    function tend(e) {
+      if (multi) { if (!e.touches.length) multi = false; return; }
+      var p = e.changedTouches[0]; if (p) release(e.target, p.clientX, p.clientY, e.timeStamp);
+    }
+    function tcancel(e) { if (!multi) flush(); else if (!e.touches.length) multi = false; down = null; }
+    function gest(e) { if (Math.abs((e.scale || 1) - 1) > .08) abort(); }
+    function pdown(e) { if (e.pointerType === 'mouse' && e.button === 0) press(e.clientX, e.clientY, e.timeStamp); }
+    function pmove(e) { if (e.pointerType === 'mouse') trail(e.clientX, e.clientY); }
+    function pup(e) { if (e.pointerType === 'mouse') release(e.target, e.clientX, e.clientY, e.timeStamp); }
+    var on_ = [['touchstart', tstart], ['touchmove', tmove], ['touchend', tend], ['touchcancel', tcancel], ['pointerdown', pdown], ['pointermove', pmove], ['pointerup', pup], ['gesturechange', gest]];
+    var opt = {passive: true, capture: true};
+    on_.forEach(function (l) { document.addEventListener(l[0], l[1], opt); });
+    function vis() { if (document.hidden) { cancelAnimationFrame(raf); running = false; } else if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
+    size(); addEventListener('resize', size); document.addEventListener('visibilitychange', vis);
+    raf = requestAnimationFrame(frame);
+    snow = {stop: function () {
+      cancelAnimationFrame(raf); if (pend) clearTimeout(pend.tm); removeEventListener('resize', size); document.removeEventListener('visibilitychange', vis);
+      on_.forEach(function (l) { document.removeEventListener(l[0], l[1], {capture: true}); });
+      if (io) { io.disconnect(); mo.disconnect(); clearTimeout(moT); document.removeEventListener('scroll', onScroll, {capture: true}); }
+      clearPiles();
+      c.remove(); snow = null;
+    }};
+  }
+
+  function set(a) {
+    if (a === on) return;
+    on = a;
+    document.documentElement.classList.toggle('xmas', a);
+    if (typeof setupQuicknavStickyObserver === 'function') setupQuicknavStickyObserver();
+    if (a) {
+      if (!built) { if (document.body) build(); else document.addEventListener('DOMContentLoaded', build); }
+      startSnow();
+    } else if (snow) snow.stop();
+  }
+
+  window.ucXmasOn = isOn;
+  window.ucXmas = function (site) {
+    var a = isOn(site);
+    try { localStorage.setItem(LS, JSON.stringify({x: site && site.xmas ? 1 : 0, f: (site && site.xmasFrom) || '', u: (site && site.xmasUntil) || ''})); } catch (e) {}
+    set(a);
+  };
+  // instant paint on repeat visits: trust the last known state until the live settings arrive
+  try {
+    var s = JSON.parse(localStorage.getItem(LS) || 'null');
+    if (s && s.x && !(s.f && cyprusToday() < s.f) && !(s.u && cyprusToday() > s.u)) set(true);
+  } catch (e) {}
+  if (window.UC_TEST && isOn({})) set(true);
+})();
 </script>
 <script type="module">
 // ═══ FIX: DATA-DRIVEN MENU — cards used to be hardcoded HTML per drink. They now render at
@@ -1103,26 +2010,82 @@ function bilingualAttrs(field) {
   return { attrs: `data-en="${esc(field.en)}" data-ru="${esc(field.ru)}"`, text: esc(field.en) };
 }
 
+// Price chips carry EN + RU text so "Single / Double / alt" follow the language switch
+function priceRu(v) {
+  return String(v);   // chips keep the exact text the admin typed (same as the original site)
+}
+function priceBadge(v) {
+  return `<div class="price-badge" data-en="${esc(v)}" data-ru="${esc(priceRu(v))}">${esc(v)}</div>`;
+}
 function renderPrice(price) {
   if (!price) return '';
   if (price.type === 'chips') {
-    const badges = price.values.map(v => `<div class="price-badge">${esc(v)}</div>`).join('');
+    const badges = price.values.map(priceBadge).join('');
     return `<div class="price-chips">${badges}</div>`;
   }
-  return `<div class="price-badge">${esc(price.values[0])}</div>`;
+  return priceBadge(price.values[0]);
+}
+
+// Images: guests get the small .webp copy; if it's missing (e.g. a brand-new photo with no .webp yet) the
+// original .png loads instead, so a photo can never go missing. Lazy-loaded so hidden tabs cost nothing.
+function imgAttrs(path) {
+  const p = (path || '').replace(/Strawberry_banana\.(png|webp)$/i, 'Strawberry_banana_tucked.png').replace(/iced-strawberry-latte\.(png|webp)$/i, 'iced-strawberry-latte_curved.png').replace(/Freddo-Espresso\.(png|webp)$/i, 'Freddo-Espresso_curved.png');
+  const webp = /\.png$/i.test(p) && !/\/Logo\//i.test(p) ? p.replace(/\.png$/i, '.webp') : p;
+  return `src="${esc(webp)}" data-fb="${esc(p)}" loading="lazy" decoding="async" onerror="if(this.dataset.fb&&this.src.slice(-5)==='.webp'){this.src=this.dataset.fb}else{this.style.display='none'}"`;
 }
 
 function renderImage(item) {
   const alt = esc(item.name?.en || '');
   if (item.imgWrapClass) {
-    return `<div class="${esc(item.imgWrapClass)}"><img src="${esc(item.image)}" alt="${alt}" onerror="this.style.display='none'"></div>`;
+    return `<div class="${esc(item.imgWrapClass)}"><img ${imgAttrs(item.image)} alt="${alt}"></div>`;
   }
   // "Glass" display style = bottle behaviour + glass sizing (see GLASS IMAGE STYLE in the CSS)
   const cls = item.imgClass === 'card-img-glass' ? 'card-img-bottle card-img-glass' : (item.imgClass || '');
-  return `<img class="${esc(cls)}" src="${esc(item.image)}" alt="${alt}" onerror="this.style.display='none'">`;
+  return `<img class="${esc(cls)}" ${imgAttrs(item.image)} alt="${alt}">`;
+}
+
+// Drinks and Coffee "stage" layout: every photo is measured so the glass, can or bottle sits on the same
+// vertical line in every card and fills its height; the text wraps around any fruit beside the glass.
+// [width/height of the file, glass centre (0-1), vertical middle (0-1), display height, width stretch,
+//  where the fruit starts (0-1), px it reaches left of the glass centre]
+const STAGE={"coca-cola-330ml":[0.43,0.5,0.5,190,1.15,1.0,[]],"coca-cola-zero-330ml-can":[0.395,0.5,0.5,190,1.29,1.0,[]],"mountain-blast-blue":[0.338,0.5,0.5,275,1,1.0,[]],"powerade-orange":[0.336,0.5,0.5,275,1,1.0,[]],"scobysun_kombucha_classic":[0.297,0.5,0.5,282,1,1.0,[]],"scobysun_kombucha_berry":[0.299,0.5,0.5,282,1,1.0,[]],"scobysun_kombucha_orange":[0.299,0.5,0.499,282,1,1.0,[]],"scobysun_kombucha_cucumber":[0.301,0.5,0.499,282,1,1.0,[]],"scobysun_kombucha_grapefruit":[0.304,0.5,0.499,282,1,1.0,[]],"scobysun_kombucha_ginger":[0.3,0.5,0.5,282,1,1.0,[]],"grizoprasino_orangelyyours":[0.426,0.5,0.499,252,1,1.0,[]],"grizoprasino_pupu":[0.425,0.5,0.5,252,1,1.0,[]],"grizoprasino_strawberrytsatsatsa":[0.427,0.5,0.499,252,1,1.0,[]],"orange_fresh":[0.892,0.68,0.499,238,1,0.615,[[13.1,107],[14.3,124],[13.1,133],[14.3,136],[13.1,135],[14.3,125]]],"grapefruit_fresh":[0.899,0.68,0.501,238,1,0.62,[[13.1,109],[13.1,124],[14.3,134],[13.1,136],[13.1,136],[14.3,127]]],"orange_grapefruit":[0.899,0.69,0.499,238,1,0.455,[[19.0,121],[20.2,140],[20.2,147],[20.2,147],[20.2,138],[20.2,134]]],"simple_protein":[0.625,0.5,0.5,246,0.91,1.0,[]],"blue_banana":[0.911,0.685,0.5,238,1,0.645,[[11.9,89],[13.1,105],[11.9,125],[13.1,137],[11.9,140],[13.1,138]]],"strawberry_banana":[1.004,0.71,0.5,236,1,0.5,[[17.7,100],[17.7,100],[18.9,113],[17.7,132],[17.7,132],[18.9,129]]],"berry_mix":[0.858,0.667,0.5,238,1,0.58,[[14.3,114],[15.5,125],[15.5,129],[14.3,136],[15.5,136],[15.5,118]]],"energy_mix":[0.897,0.667,0.499,228,1,0.55,[[14.8,109],[16.0,116],[16.0,129],[14.8,129],[16.0,119],[16.0,42]]],"pina_colada":[0.911,0.68,0.498,210,1,0.125,[[28.4,85],[29.4,99],[29.4,113],[28.4,111],[29.4,120],[29.4,124]]],"mango_sunrise":[0.894,0.71,0.499,238,1,0.45,[[20.2,127],[20.2,129],[20.2,128],[20.2,132],[20.2,138],[20.2,141]]],"choco_power":[0.787,0.665,0.518,232,1,0.71,[[10.4,96],[11.6,100],[11.6,104],[10.4,111],[11.6,115],[11.6,94]]],"cocoa":[0.912,0.71,0.507,238,1,0.765,[[8.3,105],[8.3,115],[8.3,128],[8.3,129],[8.3,128],[8.3,124]]],"matcha_milk_puree":[0.566,0.5,0.499,246,1,1.0,[]],"match_orange":[0.604,0.5,0.501,246,1,1.0,[]],"matcha_tonic":[0.568,0.5,0.519,240,1,1.0,[]],"espresso":[0.925,0.5,0.501,153,1,0.36,[[15.3,65],[15.3,65],[15.3,64],[15.3,62],[15.3,58],[16.1,51]]],"americano":[0.76,0.5,0.479,204,1,0.32,[[21.4,68],[21.4,69],[22.4,69],[21.4,68],[21.4,65],[22.4,58]]],"cappuccino":[0.979,0.5,0.5,163,1,0.315,[[17.1,73],[17.9,73],[17.1,73],[17.9,70],[17.1,64],[17.9,55]]],"latte":[0.532,0.5,0.48,228,1,1.0,[]],"freddo-espresso":[0.589,0.5,0.497,228,1,1.0,[]],"freddo-cappuccino":[0.641,0.5,0.499,228,1,0.325,[[23.9,64],[23.9,64],[23.9,63],[23.9,61],[23.9,58],[25.1,49]]],"iced-latte":[0.661,0.5,0.5,218,0.925,0.33,[[22.9,64],[22.9,63],[22.9,61],[22.9,59],[22.9,55],[22.9,48]]],"bumble":[0.634,0.5,0.5,222,1,1.0,[]],"iced-strawberry-latte":[0.491,0.5,0.49,236,1.1,1.0,[]]};
+function stageStyle(item) {
+  const file = decodeURIComponent(String(item.image || '')).split('/').pop().replace(/\.[a-z]+$/i, '').toLowerCase();
+  // photos added later through the admin panel are not measured yet, so they get a safe centred default
+  const [ar, vc, mid, h, sx, gtop, bands] = STAGE[file] || [0.6, 0.5, 0.5, 220, 1, 1, []];
+  // invisible floats that push the text around the fruit, band by band
+  const wraps = bands.length ? '<i class="wrap-a"></i>' + bands.map(([bh, reach]) =>
+    `<i class="wrap-b" style="height:calc(var(--s)*${bh}px);--reach:${reach}"></i>`).join('') : '';
+  return {vars: `--ar:${ar};--vc:${vc};--mid:${mid};--h:${h};--sx:${sx};--gtop:${gtop}`, wraps};
+}
+
+// Wording the Drinks cards should not show (not every drink is served cold, the kombucha and teas are bought
+// in bottled). Anything else typed in the admin panel shows as typed.
+const DROP_ORIGIN = /^(served cold|raw fermented|cold-brewed|холодный|живое брожение|холодное заваривание)$/i;
+const DESC_FIX = {
+  'Raw, naturally fermented kombucha. Lightly carbonated with clean, tangy notes and active live cultures.': {
+    en: 'Naturally fermented kombucha. Lightly carbonated with clean, tangy notes and active live cultures.',
+    ru: 'Натурально сброженная комбуча. Лёгкая карбонизация, чистый терпкий вкус.' },
+  'Cold-brewed herbal tea with vibrant orange flavour. Light, aromatic, and naturally refreshing.': {
+    en: 'Herbal tea with vibrant orange flavour. Light, aromatic, and naturally refreshing.',
+    ru: 'Травяной чай с ярким апельсиновым вкусом. Лёгкий и ароматный.' },
+  'Light and floral cold-brewed herbal blend. Delicate, smooth, and wonderfully aromatic.': {
+    en: 'Light and floral herbal blend. Delicate, smooth, and wonderfully aromatic.',
+    ru: 'Лёгкий цветочный травяной купаж. Нежный и ароматный.' },
+  'Cold-brewed herbal tea with fresh strawberry notes. Juicy, vibrant, and naturally sweet.': {
+    en: 'Herbal tea with fresh strawberry notes. Juicy, vibrant, and naturally sweet.',
+    ru: 'Травяной чай с клубничными нотами. Сочный и ароматный.' }
+};
+function tidyDrink(item) {
+  if (item.section !== 'drinks') return item;
+  const trim = t => String(t || '').split(' · ').filter(p => !DROP_ORIGIN.test(p.trim())).join(' · ');
+  return {...item,
+    origin: item.origin && {...item.origin, en: trim(item.origin.en), ru: trim(item.origin.ru)},
+    desc: (item.desc && DESC_FIX[(item.desc.en || '').trim()]) || item.desc};
 }
 
 function renderCard(item) {
+  item = tidyDrink(item);
   const origin = bilingualAttrs(item.origin);
   const name = bilingualAttrs(item.name);
   const desc = bilingualAttrs(item.desc);
@@ -1153,9 +2116,11 @@ function renderCard(item) {
     return `<span class="tag" ${a.attrs}>${a.text}</span>`;
   }).join('');
 
-  return `<div class="card">
+  const stage = (item.section === 'drinks' || item.section === 'coffee') && item.image ? stageStyle(item) : null;
+
+  return `<div class="card${stage ? ' stage' : ''}"${stage ? ` style="${stage.vars}"` : ''}>
     <div class="card-inner"><div class="card-accent"></div><div class="card-body">
-      <div class="card-text">
+      <div class="card-text">${stage ? stage.wraps : ''}
         <div class="card-eyebrow"><div class="card-origin" ${origin.attrs}>${origin.text}</div>${renderPrice(item.price)}</div>
         <div class="card-name" ${name.attrs}>${name.text}</div>
         ${subtitleHtml}
@@ -1167,7 +2132,8 @@ function renderCard(item) {
     </div></div>
   </div>`;
 }
-
+
+
 // ═══ NEW: ADMIN-CONTROLLED LAYOUT (config/layout in Firestore, edited in admin.html) ═══════
 // Everything here is optional — if config/layout doesn't exist or can't be read, the page keeps
 // the hardcoded structure below exactly as written. The doc can contain:
@@ -1399,6 +2365,7 @@ function applySubcats(subcats, items) {
 
 // ── opening hours + Wi-Fi ──
 function applySite(site) {
+  if (window.ucXmas) window.ucXmas(site || {});   // Christmas theme on/off (admin panel > Site > Christmas theme)
   if (!site) return;
   const hm = /^\d{1,2}:\d{2}$/;
   if (hm.test(site.open || '') && hm.test(site.close || '')) {
@@ -1442,7 +2409,15 @@ async function renderMenu() {
   }
 
   items = items.filter(i => i.active);
-  applyLayout(await loadLayout(), items);
+  const layout = await loadLayout();
+  const site = layout.site || {};
+  // admin panel > Site > Christmas theme > "remove the winter drinks while Christmas is off"
+  // (test build only: add ?xmas=off&winter=hide to preview it)
+  const hideWinter = site.xmasHideDrinks || (window.UC_TEST && /[?&]winter=hide/.test(location.search));
+  if (hideWinter && !(window.ucXmasOn && window.ucXmasOn(site))) {
+    items = items.filter(i => !(/\/Winter_menu\//i.test(i.image || '') || (i.tags || []).some(t => /^winter menu$/i.test(((t && t.en) || '').trim()))));
+  }
+  applyLayout(layout, items);
   items.sort((a, b) => (a.order || 0) - (b.order || 0));
 
   const containers = document.querySelectorAll('[data-section][data-subcat]');
@@ -1463,10 +2438,107 @@ async function renderMenu() {
   if (typeof syncNavHeight === 'function') syncNavHeight();
   if (typeof setupQuicknavStickyObserver === 'function') setupQuicknavStickyObserver();
   else if (typeof recomputeQuicknavStuck === 'function') recomputeQuicknavStuck();
+  if (typeof syncTabsA11y === 'function') syncTabsA11y();
 }
 
 renderMenu();
 
+</script>
+<script>
+/* round 13: an iPhone never reports a finger that lands on a gliding page (Safari uses it to stop
+   the glide). So, while Christmas is on, the page does its own up-and-down gliding and every touch
+   reaches the snow. Christmas off: nothing here is hooked up. ?glide=off in the link turns it off. */
+(function () {
+  var q = location.search;
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (/[?&]glide=off/.test(q) || !(ios || /[?&]glide=force/.test(q))) return;
+  var R = document.documentElement, v = 0, raf = 0, last = 0, rest = 0, t = null;
+
+  function can() { return R.classList.contains('xmas') && !(window.visualViewport && window.visualViewport.scale > 1.05); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; v = 0; rest = 0; }
+  function move(d) {                                   // scroll by d pixels, keeping the fractions; false at either end
+    rest += d; var s = Math.round(rest); if (!s) return true; rest -= s;
+    var y = window.scrollY;
+    window.scrollBy({top: s, left: 0, behavior: 'instant'});
+    return !(window.scrollY === y && (s < 0 ? y <= 0 : y >= R.scrollHeight - window.innerHeight - 2));
+  }
+  function glide(now) {                                // same slow-down curve as an iPhone
+    var dt = Math.max(0, Math.min(now - last, 50)), k = Math.pow(.998, dt); last = now;
+    if (!move(v * (1 - k) / .002002)) return stop();
+    v *= k;
+    if (Math.abs(v) < .03) return stop();
+    raf = requestAnimationFrame(glide);
+  }
+  function ownScroller(el) {                            // form fields and boxes that scroll by themselves stay native
+    for (; el && el !== document.body && el !== R; el = el.parentElement) {
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return true;
+      if (el.scrollHeight > el.clientHeight + 4 && /(auto|scroll)/.test(getComputedStyle(el).overflowY)) return true;
+    }
+    return false;
+  }
+  function start(e) {
+    var carry = raf ? v : 0;
+    stop(); t = null;
+    if (e.touches.length !== 1 || !can() || ownScroller(e.target)) return;
+    var p = e.touches[0];
+    t = {x: p.clientX, y: p.clientY, ly: p.clientY, mine: null, caught: Math.abs(carry) > .12, carry: carry, pts: [[e.timeStamp, p.clientY]]};
+  }
+  function drag(e) {
+    if (!t) return;
+    if (e.touches.length > 1) { t = null; return; }   // pinch: hand it back to the phone
+    var p = e.touches[0];
+    if (t.mine === null) {
+      var dx = p.clientX - t.x, dy = p.clientY - t.y;
+      if (!dx && !dy) return;
+      t.mine = Math.abs(dy) >= Math.abs(dx) && e.cancelable;   // sideways swipes (the tabs) stay native
+    }
+    if (!t.mine) return;
+    if (e.cancelable) e.preventDefault();
+    move(t.ly - p.clientY); t.ly = p.clientY;
+    t.pts.push([e.timeStamp, p.clientY]);
+    while (t.pts.length > 2 && e.timeStamp - t.pts[0][0] > 90) t.pts.shift();
+  }
+  function end(e) {
+    if (!t) return;
+    var d = t; t = null;
+    if ((d.caught || d.mine) && e.cancelable) e.preventDefault();   // catching or dragging must not press what is underneath
+    if (!d.mine) return;
+    var a = d.pts[0], b = d.pts[d.pts.length - 1];
+    if (e.timeStamp - b[0] > 80 || b[0] - a[0] < 8) return;          // finger rested before lifting: no glide
+    var nv = (a[1] - b[1]) / (b[0] - a[0]);
+    if (Math.abs(nv) < .15) return;
+    if (d.carry * nv > 0) nv += d.carry * .8;                         // repeated flicks build up speed
+    v = Math.max(-5, Math.min(5, nv)); last = performance.now(); raf = requestAnimationFrame(glide);
+  }
+  function cancel() { t = null; }
+  var hooked = false;
+  function hook() {
+    var want = R.classList.contains('xmas');
+    if (want === hooked) return;
+    hooked = want;
+    var m = want ? 'addEventListener' : 'removeEventListener';
+    document[m]('touchstart', start, {passive: true});
+    document[m]('touchmove', drag, {passive: false});
+    document[m]('touchend', end, {passive: false});
+    document[m]('touchcancel', cancel, {passive: true});
+    if (!want) { stop(); t = null; }
+  }
+  new MutationObserver(hook).observe(R, {attributes: true, attributeFilter: ['class']});
+  hook();
+  document.addEventListener('visibilitychange', stop);
+})();
+</script>
+<script>
+/* round 14: pulsing glows pause while the page is moving, and carry on the moment it rests */
+(function () {
+  var tm = 0;
+  document.addEventListener('scroll', function () {
+    if (!document.documentElement.classList.contains('xmas')) return;
+    if (!tm) document.body.classList.add('uc-moving');
+    clearTimeout(tm);
+    tm = setTimeout(function () { tm = 0; document.body.classList.remove('uc-moving'); }, 180);
+  }, {passive: true});
+})();
 </script>
 </body>
 </html>
